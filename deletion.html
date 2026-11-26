@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us – Account Deletion | AI Outfit Studio: Try On</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f2f8fc; color: #172331; font: 1rem/1.6 system-ui, sans-serif; }
+main { max-width: 45rem; margin: 2rem auto; padding: clamp(1.25rem, 5vw, 3rem); background: #fff; }
+header { border-bottom: 3px solid #64c5f4; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 1.75rem; font-size: 1.25rem; }
+label { display: block; font-weight: 650; }
+input, textarea, button { font: inherit; }
+input, textarea { width: 100%; margin: .4rem 0 1rem; padding: .6rem; border: 1px solid #536d83; border-radius: .35rem; }
+button { padding: .6rem 1rem; border: 0; border-radius: .35rem; color: white; background: #075a87; cursor: pointer; }
+a { color: #075a87; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #146da0; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Contact Us</h1>
+<p><strong>AI Outfit Studio: Try On</strong> · Ram Ji</p>
+</header>
+<h2>Request account deletion</h2>
+<p>Enter the email you use to sign in, then open the email draft. Send the draft from the email address linked to your app account. Ram Ji may verify that you own the account before processing the request.</p>
+<form id="deletion-form" hidden>
+<label for="email">App account email</label>
+<input id="email" type="email" autocomplete="email" required aria-describedby="email-help">
+<label for="subject">Subject</label>
+<input id="subject" type="text" value="Account deletion request" readonly>
+<label for="message">Message (optional)</label>
+<textarea id="message" rows="4" maxlength="500" aria-describedby="email-help"></textarea>
+<button type="submit">Open email draft</button>
+<p id="email-help">Your request is submitted when you send the email. Keep passwords and verification codes private.</p>
+</form>
+<p>You can also email <a href="mailto:rjpatel9263@gmail.com?subject=AI%20Outfit%20Studio%20account%20deletion%20request">rjpatel9263@gmail.com</a> with the subject <strong>AI Outfit Studio account deletion request</strong> and include your app account email.</p>
+<h2>What happens to your data</h2>
+<p>After verification, we delete your app account and associated personal data, including the sign-in record and account profile we hold. Any unused credits tied to the deleted account will no longer be accessible.</p>
+<p>We may keep limited records for as long as needed for legal compliance, security, fraud prevention, accounting, or purchase disputes. You can remove photos and generated images saved to your device using its photo or file controls.</p>
+</main>
+<script>
+const form = document.getElementById('deletion-form');
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  const subject = 'AI Outfit Studio account deletion request';
+  const body = [
+    'Please delete my AI Outfit Studio: Try On account and associated personal data.',
+    '',
+    'App account email: ' + email,
+    '',
+    message
+  ].join('\r\n');
+  window.location.href = 'mailto:rjpatel9263@gmail.com?subject='
+    + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+form.hidden = false;
+</script>
+</body>
+</html>
